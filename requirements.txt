@@ -1,0 +1,20 @@
+# Planetary Computer access + STAC loading
+pystac-client>=0.7
+planetary-computer>=1.0
+odc-stac>=0.3.9
+
+# Raster / array stack
+rioxarray>=0.15
+xarray>=2024.1
+rasterio>=1.3
+numpy>=1.24
+netCDF4>=1.6
+
+# Copernicus Climate Data Store (ERA5-Land + FAO-56 ET0)
+cdsapi>=0.7
+
+# NASA Earthdata (ECOSTRESS validation)
+earthaccess>=0.9
+
+# Plotting
+matplotlib>=3.7

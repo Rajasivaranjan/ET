@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+output/
+*.nc
+.cdsapirc
+.DS_Store
