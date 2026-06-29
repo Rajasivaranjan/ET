@@ -188,7 +188,14 @@ transport between $z_1=0.1$ m and $z_2=2$ m.
 
 ### 5c. Atmospheric stability loop (Monin–Obukhov)
 $r_{ah}$ itself depends on atmospheric stability, which depends on $H$ — a
-circular dependency solved by iterating **3 times**. Each iteration:
+circular dependency solved by **iterating to convergence** rather than a fixed
+number of passes ([`model.stability_loop`](../src/sebal/model.py)). The loop runs
+up to `max_iter = 10` times but **stops early** once the calibration has settled:
+when the hot-pixel aerodynamic resistance $r_{ah}^{hot}$ changes by less than
+`tol = 1 %` (fractional) between two consecutive iterations. This adaptively
+spends just enough iterations for the scene at hand — typically only a handful —
+instead of always running a hard-coded count, and the actual number used is
+reported back as `n_iter`. Each iteration:
 
 **1. Obukhov length** (stability scale; sign tells stable vs unstable):
 
